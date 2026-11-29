@@ -21,10 +21,10 @@ Traditional comic-style filters rely on hardcoded edge and brightness thresholds
 - Image Processing Toolbox (imbilatfilt, adapthisteq, rgb2lab, lab2rgb, multithresh, bwareaopen, graythresh)
 
 ## Usage 
-### 1. Download ComicSans_Filter.m into your MATLAB working directory.
-### 2. Place your own sample image (.jpg, .png, etc.) in the same folder.
-### 3. Update the default 'Me2.jpeg' filename on line 8 of ComicSans_Filter.m to match your image:
-### 4. Run ComicSans_Filter.m in MATLAB to view the intermediate stages and final pop-art output.
+1. Download ComicSans_Filter.m into your MATLAB working directory.
+2. Place your own sample image (.jpg, .png, etc.) in the same folder.
+3. Update the default 'Me2.jpeg' filename on line 8 of ComicSans_Filter.m to match your image:
+4. Run ComicSans_Filter.m in MATLAB to view the intermediate stages and final pop-art output.
 
 ## Optional Global Style Tweaks
 - target_density (default 0.10): Controls overall ink coverage. Lower to 0.06–0.08 for thinner outlines, or raise to 0.13–0.15 for heavier comic ink.
