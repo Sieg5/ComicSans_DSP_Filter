@@ -17,7 +17,7 @@ Traditional comic-style filters rely on hardcoded edge and brightness thresholds
 - Generates a 2D sinusoidal dot grid and modulates the automatically detected midtone regions for a classic printed comic-book texture.
 
 ## Requirements
-= MATLAB
+- MATLAB
 - Image Processing Toolbox (imbilatfilt, adapthisteq, rgb2lab, lab2rgb, multithresh, bwareaopen, graythresh)
 
 ## Usage 
