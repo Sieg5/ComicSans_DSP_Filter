@@ -1,32 +1,31 @@
-# Auto-Adaptive Pop-Art Image Filter (MATLAB)
-A Digital Signal Processing (DSP) pipeline in MATLAB that transforms standard photographs into comic-book / pop-art illustrations automatically—adapting edge detection and colour banding to each photo without manual threshold tweaking.
+# Comic-Style Image Filter (MATLAB)
 
-## Overview
-Traditional comic-style filters rely on hardcoded edge and brightness thresholds that break across different lighting conditions. This script analyses each image's local contrast, gradient distribution, and luminance histogram to calculate optimal parameters automatically.
+Turns a photo into a pop-art comic picture with black outlines, three flat colours and a dot pattern. The thresholds are worked out from each photo, so they don't need to be set by hand.
 
-## DSP Pipeline
-### 1. Pre-Processing & Contrast Normalisation
-- Applies edge-preserving bilateral filtering (imbilatfilt) to smooth fine noise and texture while keeping major outlines sharp.
-- Enhances local luminance contrast via CLAHE (adapthisteq) in the L*a*b* colour space without distorting colour boundaries.
-### 2. Colour-Aware Edge Detection & Auto-Thresholding
-- Computes Sobel gradients (conv2) independently across R, G, and B channels and takes the per-pixel maximum to preserve edges between similarly bright colours.
-- Evaluates candidate thresholds against the gradient map to balance target ink density against contour continuity, then removes isolated speckles with bwareaopen.
-### 3. Automatic Multi-Level Quantization
-- Uses multi-level Otsu thresholding (multithresh) to split the image into adaptive shadow, midtone, and highlight bands, mapping them to a 3-colour pop-art palette (Dark Purple, Hot Pink, and Bright Yellow) overlaid with black outlines.
-### 4. Spatial Amplitude Modulation (Halftone Pattern)
-- Generates a 2D sinusoidal dot grid and modulates the automatically detected midtone regions for a classic printed comic-book texture.
+| Original | Result |
+|---|---|
+| ![Original photo](original.png) | ![Comic-style result](result.png) |
 
-## Requirements
-- MATLAB
-- Image Processing Toolbox (imbilatfilt, adapthisteq, rgb2lab, lab2rgb, multithresh, bwareaopen, graythresh)
+## How it works
 
-## Usage 
-1. Download ComicSans_Filter.m into your MATLAB working directory.
-2. Place your own sample image (.jpg, .png, etc.) in the same folder.
-3. Update the default 'Me2.jpeg' filename on line 8 of ComicSans_Filter.m to match your image:
-4. Run ComicSans_Filter.m in MATLAB to view the intermediate stages and final pop-art output.
+1. **Smooth the photo.** A bilateral filter removes fine texture but keeps the main edges sharp. Local contrast is then increased so that edges show up in dark areas too.
+2. **Find the outlines.** Sobel filters are applied to the red, green and blue channels by 2D convolution, and the strongest edge at each pixel is kept. The script tries 30 thresholds and picks the one that gives about 10% outline pixels with the least speckle.
+3. **Reduce the colours.** Otsu's method splits the image into dark, middle and bright areas. These become purple, pink and yellow, with the outlines drawn in black.
+4. **Add the dots.** A repeating pattern made from a sine and a cosine wave darkens parts of the middle areas, like the dots in a printed comic.
 
-## Optional Global Style Tweaks
-- target_density (default 0.10): Controls overall ink coverage. Lower to 0.06–0.08 for thinner outlines, or raise to 0.13–0.15 for heavier comic ink.
-- dot_freq (default 0.8): Adjusts the spacing of the halftone dots in the midtone regions.
-- color_shadow, color_mid, color_light: Customise the RGB triplets in Operation 2 to change the pop-art colour palette.
+## Run it
+
+You need MATLAB with the Image Processing Toolbox.
+
+1. Download `ComicSans_Filter.m` and run it. It uses `peppers.png`, a sample photo that comes with MATLAB.
+2. To use your own photo, put it in the same folder and change `input_file` at the top of the script.
+
+The script shows each stage and saves `original.png` and `result.png`.
+
+## Settings you can change
+
+| Setting | Default | Effect |
+|---|---|---|
+| `target_density` | 0.10 | Amount of outline. Lower gives thinner lines |
+| `dot_freq` | 0.8 | Dot spacing. Lower gives larger, wider-spaced dots |
+| `color_shadow`, `color_mid`, `color_light` | Purple, pink, yellow | The three colours |
